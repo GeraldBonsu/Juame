@@ -12,3 +12,5 @@ screenshots/
 # Brand blueprints (kept local, not published)
 *.docx
 IMG-*.jpg
+
+.vercel
