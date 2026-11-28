@@ -129,6 +129,13 @@ $$;
 revoke all on function public.redeem_code(text) from public, anon;
 grant execute on function public.redeem_code(text) to authenticated;
 
+-- ─── Table privileges (RLS policies above still decide which rows) ─────────
+grant usage on schema public to anon, authenticated, service_role;
+grant insert on public.waitlist to anon, authenticated;
+grant select on public.collectors to authenticated;
+grant select on public.artworks to authenticated;
+grant all on public.waitlist, public.collectors, public.artworks, public.claim_codes to service_role;
+
 -- ─── Seed the 100 Equinox artworks (placeholder titles until the Guangzhou
 --     photographs are added) ─────────────────────────────────────────────────
 insert into public.artworks (edition, title, story, image_url)
